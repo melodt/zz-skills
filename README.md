@@ -11,6 +11,7 @@
 | [code-skeleton](skills/code-skeleton/SKILL.md) | 根据详细设计和测试用例搭建代码骨架 | 逐项追踪设计和用例，先计划再按授权生成，区分骨架检查与功能验收 |
 | [test-case-code-skeleton](skills/test-case-code-skeleton/SKILL.md) | 根据测试用例和设计搭建代码骨架 | 逐条映射用例并区分骨架检查与功能用例通过 |
 | [test-case-workflow](skills/test-case-workflow/SKILL.md) | 生成、维护和执行可追溯的功能测试用例 | 逐条记录结果与证据，全部适用用例通过才算验证完成 |
+| [uat-manual](skills/uat-manual/SKILL.md) | 从 spec、详细设计和测试用例生成用户操作验收手册 | 写明验收环境和启动方式，按功能依赖编排验收顺序，记录结果并续验 |
 | [verified-implement](skills/verified-implement/SKILL.md) | 按测试用例完成单项实现 | 衔接第三方 `implement`，验证通过后才进行获授权的完成动作 |
 | [verified-implement-spec](skills/verified-implement-spec/SKILL.md) | 按测试用例完成完整 spec | 分别验证 ticket 和集成场景，衔接第三方 `implement-spec` |
 | [verified-simple-implement](skills/verified-simple-implement/SKILL.md) | 按测试用例完成单项精简实现 | 沿用 `simple-implement` 的实现方式，验证通过后才执行完成动作 |
@@ -54,6 +55,7 @@ $implementation-plan 根据 spec、tickets 和详细设计编写实施计划。
 $code-skeleton 根据详细设计、测试用例及关联 tickets 规划代码骨架。
 $test-case-code-skeleton 根据 spec、tickets、详细设计和测试用例规划代码骨架。
 $operation-manual 根据最近的 Git 提交更新 docs/operation-manual/，补齐页面截图并记录待补事项。
+$uat-manual 根据 docs/search.md、docs/search-design.md 和 docs/search-test-cases.md 生成用户操作验收手册。
 $simple-implement-spec 按 docs/search.md、docs/search-tickets.md 和详细设计文档完成实现。
 $simple-pr 根据本次改动和已有验证结果起草 PR 描述。
 $simple-retro 复盘当前会话，找出最值得处理的时间开销。
