@@ -7,6 +7,8 @@ description: Implement one spec, ticket, or bounded feature using traceable test
 
 Read [test-case-workflow](../test-case-workflow/SKILL.md) and apply its preparation, evidence, status, and completion rules throughout. The two skill directories must be installed together as siblings. Read the requested spec or ticket, available detailed design, and applicable project instructions; establish the task scope and resolve consequential conflicts before implementing the affected behavior.
 
+Before preparing cases or editing, [check for implementation architecture](../test-case-workflow/references/implementation-architecture.md). Follow any matching target design; no match leaves the workflow below unchanged.
+
 1. Before implementation, generate or update the feature case document using the shared workflow. Identify the task's case IDs and prerequisites. Continue work independent of unresolved cases, but retain their 待确认 or 阻塞 status.
 2. Locate and read the installed third-party `implement` skill and relevant referenced guidance. Use its applicable implementation and TDD practices, including its testing-seam confirmation when required, subject to the user's instructions, repository rules, and authorization. Recheck the installed version each run; do not modify it. If unavailable, report that integration gap and implement the authorized task using the available project workflow and the test-case gate.
 3. Keep the third-party skill's commit or other completion actions under this entry's control: do not invoke it as an opaque workflow if it could perform them before the gate. Instead follow its compatible steps in sequence and defer those actions. If the flows cannot be reconciled, pause the affected action and report the conflict.

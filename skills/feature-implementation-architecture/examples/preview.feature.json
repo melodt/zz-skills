@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "title": "报表导出示例",
+  "sources": [
+    {"id":"baseline","kind":"code","title":"示例源码基线","locator":"合成示例，不对应真实仓库"},
+    {"id":"spec","kind":"spec","title":"报表导出规格（合成）","locator":"导出能力 §2"},
+    {"id":"ticket","kind":"ticket","title":"导出切片（合成）","locator":"EX-1 · CLI 到报表写入"},
+    {"id":"detail","kind":"design","title":"导出详细设计（合成）","locator":"处理与接口 §3"},
+    {"id":"test","kind":"test","title":"导出用例（合成）","locator":"TC-01 · 有效目标路径"}
+  ],
+  "features": [{
+    "id":"export", "title":"报表导出",
+    "target": {
+      "coverage":"合成样例 · 目标设计 · 未运行",
+      "overview":{"schema_version":1,"diagram_type":"architecture","meta":{"title":"报表导出 · 目标设计","locale":"zh-CN","quality_profile":"showcase","legend":{"mode":"hidden"}},"components":[{"id":"cli","label":"Rust CLI","sublabel":"拟扩展参数解析","type":"frontend","pos":[80,90],"size":[240,80]},{"id":"writer","label":"Python 导出器","sublabel":"拟新增进程边界","type":"backend","pos":[460,90],"size":[240,80]}],"connections":[{"id":"write","from":"cli","to":"writer","label":"拟新增 · JSON stdin"}]},
+      "modules":{"cli":"cli","writer":"writer"},"contracts":{"write":"stdio"},
+      "entry":{"kind":"trigger","title":"导出命令 · 目标设计","module":"cli","steps":[{"id":"run","control":"report export --output DIR","action":"触发导出","feedback":"成功退出码为 0；非法路径按参数错误返回","symbol":"export","edge":"write"},{"id":"preview","control":"report preview","action":"预览报表","feedback":"保留当前终端摘要行为，不写文件","symbol":"main"}]},
+      "moduleViews":{
+        "cli":{"title":"Rust CLI","diagram":{"schema_version":1,"diagram_type":"architecture","meta":{"title":"Rust CLI · 目标设计","locale":"zh-CN","quality_profile":"showcase","legend":{"mode":"hidden"}},"components":[{"id":"main","label":"main","type":"frontend","pos":[80,90],"size":[240,80]},{"id":"export","label":"run_export","sublabel":"拟新增","type":"backend","pos":[460,90],"size":[240,80]}],"connections":[{"id":"dispatch","from":"main","to":"export","label":"解析 export 后调用"}]},"symbols":{"main":{"signature":"fn main()","note":"保留现有命令入口，拟新增 export 命令分派。"},"export":{"signature":"fn run_export(args: ExportArgs) -> Result<(), ExportError>","note":"建议签名：校验目标路径并调用导出器。"}},"calls":{"dispatch":{"note":"仅 export 子命令进入；其他命令行为不变。"}}},
+        "writer":{"title":"Python 导出器","diagram":{"schema_version":1,"diagram_type":"architecture","meta":{"title":"Python 导出器 · 目标设计","locale":"zh-CN","quality_profile":"showcase","legend":{"mode":"hidden"}},"components":[{"id":"write","label":"write_report","sublabel":"拟新增","type":"backend","pos":[80,90],"size":[240,80]}],"connections":[]},"symbols":{"write":{"signature":"def write_report(request: ExportRequest) -> ExportResult","note":"建议签名：创建输出文件，回传结果。"}},"calls":{}}
+      },
+      "contractViews":{"stdio":{"title":"CLI → 导出器","direction":"Rust 进程 → Python 子进程","operation":"write_report（拟议）","protocol":"父子进程 stdin / stdout（拟议）","encoding":"UTF-8 JSON（拟议）","errors":"子进程失败时不打印成功消息","send":[["outputDir","PathBuf","必填","目标目录"]],"receive":[["outputDir","str","必填","解析为 pathlib.Path"]],"result":[["written","bool","成功时","是否已写入"]]}}
+    },
+    "current": {
+      "coverage":"合成源码基线 · 未运行",
+      "overview":{"schema_version":1,"diagram_type":"architecture","meta":{"title":"报表工具 · 源码现状","locale":"zh-CN","quality_profile":"showcase","legend":{"mode":"hidden"}},"components":[{"id":"cli","label":"Rust CLI","sublabel":"仅支持预览","type":"frontend","pos":[80,90],"size":[240,80]}],"connections":[]},
+      "modules":{"cli":"cli"},"contracts":{},
+      "entry":{"kind":"trigger","title":"预览命令 · 源码现状","module":"cli","steps":[{"id":"preview","control":"report preview","action":"预览报表","feedback":"在终端显示摘要，不写文件","symbol":"main"}]},
+      "moduleViews":{"cli":{"title":"Rust CLI","diagram":{"schema_version":1,"diagram_type":"architecture","meta":{"title":"Rust CLI · 源码现状","locale":"zh-CN","quality_profile":"showcase","legend":{"mode":"hidden"}},"components":[{"id":"main","label":"main","type":"frontend","pos":[80,90],"size":[240,80]}],"connections":[]},"symbols":{"main":{"signature":"fn main()","note":"只处理 preview。"}},"calls":{}}},
+      "contractViews":{}
+    },
+    "items":[
+      {"id":"cli","title":"扩展 CLI 入口","status":"modify","note":"在已有 main 分派 export；保留原 preview 行为。","target":["module/cli","symbol/cli/main"],"current":["module/cli","symbol/cli/main"],"refs":{"target":[{"source":"spec","at":"REQ-01"}],"current":[{"source":"baseline","at":"cli/src/main.rs:10-28"}]},"traces":["req","ticket"]},
+      {"id":"preview","title":"保留预览路径","status":"reuse","note":"预览已有行为不变；目标图的入口主路径以本次新增的导出为主。","target":["step/preview"],"current":["step/preview"],"refs":{"target":[{"source":"detail","at":"§3 命令分派"}],"current":[{"source":"baseline","at":"cli/src/main.rs:22"}]},"traces":["req"]},
+      {"id":"export","title":"接入导出用例","status":"add","note":"拟新增 run_export 和非 UI 导出触发，证实目标路径后再调用子进程。","target":["symbol/cli/export","call/cli/dispatch","step/run"],"refs":{"target":[{"source":"detail","at":"§3.1 CLI"}]},"traces":["req","case"]},
+      {"id":"writer","title":"增加进程内文件写入","status":"add","note":"拟新增独立写入函数，将写入结果映射为进程结果。","target":["module/writer","symbol/writer/write"],"refs":{"target":[{"source":"detail","at":"§3.2 导出器"}]},"traces":["ticket","case"]},
+      {"id":"stdio","title":"定义 CLI 与导出器契约","status":"add","note":"拟议 UTF-8 JSON；引入新子命令，无旧消费者迁移。","target":["contract/write"],"refs":{"target":[{"source":"detail","at":"§3.3 消息契约"}]},"traces":["case","accept"]}
+    ],
+    "traces":[
+      {"id":"req","kind":"requirement","label":"REQ-01","title":"新增导出但保留预览","ref":{"source":"spec","at":"§2.1"}},
+      {"id":"ticket","kind":"ticket","label":"EX-1","title":"交付完整导出切片","ref":{"source":"ticket","at":"What to build"}},
+      {"id":"accept","kind":"acceptance","label":"AC-01","title":"成功写入后才报告成功","ref":{"source":"ticket","at":"Acceptance criteria 1"}},
+      {"id":"case","kind":"case","label":"TC-01","title":"有效目标路径完成导出","ref":{"source":"test","at":"TC-01 预期结果"}}
+    ],
+    "gaps":[{"title":"覆盖缺口 · 写入失败","note":"缺少对应失败用例的编号；不声称异常路径已验证。","refs":[{"source":"detail","at":"§3.4 写入失败"}]}]
+  }]
+}

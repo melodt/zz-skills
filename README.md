@@ -6,6 +6,8 @@
 
 | Skill | 用途 | 主要调整 |
 | --- | --- | --- |
+| [feature-architecture](skills/feature-architecture/SKILL.md) | 生成可钻取的功能架构图 | 随包复用 Archify 结构图；同一 HTML 支持全部展开、单模块调用、跨语言字段契约和 UI 操作 |
+| [feature-implementation-architecture](skills/feature-implementation-architecture/SKILL.md) | 用设计文档和源码做实现架构 | 同一离线 HTML 对照目标与现状、追踪需求和用例；附 Markdown 实现决策，不改业务代码 |
 | [feature-detail-design](skills/feature-detail-design/SKILL.md) | 根据已有方案独立编写详细设计 | 覆盖页面布局、操作链路、状态和验收标准，明确待确认问题 |
 | [implementation-plan](skills/implementation-plan/SKILL.md) | 根据 spec、tickets 和详细设计编写实施计划 | 明确实施顺序、需求追踪、验证方式和阻塞项 |
 | [code-skeleton](skills/code-skeleton/SKILL.md) | 根据详细设计和测试用例搭建代码骨架 | 逐项追踪设计和用例，先计划再按授权生成，区分骨架检查与功能验收 |

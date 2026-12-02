@@ -9,6 +9,8 @@ Implement the feature described by the user. Use the request and relevant projec
 
 Read applicable repository instructions and inspect the relevant entry point and nearby patterns. Reuse known context; expand exploration only to answer a concrete implementation question. Ask only if a missing decision would materially change the requested behavior; choose simple defaults for minor reversible details.
 
+Before editing, [check for implementation architecture](../test-case-workflow/references/implementation-architecture.md) and follow the applicable target design if found; otherwise continue directly.
+
 Work in the existing checkout on its current branch. Do not create or switch branches, create worktrees, or merge branches. Preserve unrelated local changes. Git setup is unnecessary when working outside a repository.
 
 Make the smallest coherent change that completes the requested behavior. Reuse existing code and conventions; keep refactoring limited to what the feature needs. Implement directly without mandatory TDD, review-skill calls, subagents, or planning documents.

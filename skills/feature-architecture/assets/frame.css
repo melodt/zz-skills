@@ -1,0 +1,52 @@
+svg path[data-edge-id] { pointer-events:stroke; cursor:pointer; }
+svg g[data-edge-id][data-detail] { cursor:pointer; }
+svg g[data-edge-id][data-detail]:focus-visible { outline:none; }
+svg g[data-edge-id][data-detail]:focus-visible > rect { stroke:var(--frontend-stroke); stroke-width:2px; }
+svg [data-fa-highlight] > rect:not(.node-mask) { stroke:var(--frontend-stroke); stroke-width:2.5px; }
+svg path[data-fa-highlight] { stroke:var(--frontend-stroke); stroke-width:2.5px; }
+.fa-inspector {
+  background:var(--panel);
+  border:1px solid var(--panel-border);
+  border-radius:.75rem;
+  padding:.85rem 1rem;
+  margin-top:1rem;
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  gap:.6rem 1.6rem;
+  align-items:start;
+  font-size:.83rem;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.fa-inspector h2 { font-size:.95rem; line-height:1.4; margin:.25rem 0; }
+.fa-inspector p,.fa-inspector li { color:var(--toolbar-text); }
+.fa-inspector ul { list-style:none; margin:.25rem 0 0; }
+.fa-caption { color:var(--text-faint); font-size:.72rem; font-weight:650; }
+.fa-entry { color:var(--toolbar-text); background:var(--toolbar-bg); border:1px solid var(--toolbar-border); border-radius:.5rem; cursor:pointer; font:inherit; padding:.35rem .6rem; margin-top:.5rem; }
+.fa-entry:hover { border-color:var(--frontend-stroke); }
+[data-fa-module] .container { max-width:var(--fa-feature-width,var(--archify-reader-width,1440px)); }
+[data-fa-compact] { overflow-y:hidden; }
+[data-fa-compact] body { min-height:0; padding:.4rem 0 .75rem; background:var(--bg); }
+[data-fa-compact] .container { max-width:100%; }
+[data-fa-compact] .header { padding-right:0 !important; margin-bottom:.6rem; }
+[data-fa-compact] .header h1 { font-size:1.15rem; }
+[data-fa-compact] .toolbar { display:none; }
+[data-fa-compact] .diagram-container .diagram-nav {
+  position:relative;
+  inset:auto;
+  display:flex;
+  width:max-content;
+  max-width:100%;
+  margin:.625rem 0 0 auto;
+}
+@media (min-width:768px) {
+  html[data-fa-compact] .diagram-container { padding:.875rem; }
+  html[data-fa-compact] .cards { margin-top:1rem; }
+  html[data-fa-compact] .card { padding:1rem; }
+}
+@media (max-width:720px) {
+  .fa-inspector { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body { transition:none; }
+}

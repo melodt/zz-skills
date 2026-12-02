@@ -7,6 +7,8 @@ description: Implement a bounded spec or ticket using simple-implement practices
 
 Read the sibling [test-case-workflow](../test-case-workflow/SKILL.md) and [simple-implement](../simple-implement/SKILL.md). Install all three directories together. Apply the original skill's implementation, focused validation, and final review practices, while following the test-case workflow and gates below. User instructions and repository rules remain applicable.
 
+Before preparing cases or editing, [check for implementation architecture](../test-case-workflow/references/implementation-architecture.md). Follow any matching target design; no match leaves the workflow below unchanged.
+
 1. Read the supplied spec or ticket and available detailed design. Before implementation, generate or update the feature's test cases and identify the task's applicable case IDs and prerequisites. If no spec, ticket, or detailed design is readable, report the missing source and stop formal case generation; do not claim case verification or perform completion actions. Continue authorized work that does not depend on the missing source.
 2. Implement the requested behavior using simple-implement's bounded approach. Keep the cases and their source links current. If an expectation is unresolved, mark it 待确认 and continue independent work.
 3. Review the final task diff and execute all applicable cases using the shared workflow. Record actual results, tested version, and evidence; reassess and rerun cases affected by subsequent changes. Run other checks required by the user or repository.
